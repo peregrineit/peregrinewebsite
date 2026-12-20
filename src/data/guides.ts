@@ -31,9 +31,9 @@ export const guides: Guide[] = [
       text: 'Tell us which MLS boards you need and what you are building on top. We will tell you which feeds, vendors and license types apply before you budget.',
     },
     title: 'MLS and IDX Integration Cost in 2026: Monthly and Yearly Fees by Vendor and MLS',
-    metaTitle: 'MLS & IDX Cost per Month and per Year (2026)',
+    metaTitle: 'MLS IDX Integration Cost: $49–$149 per Month',
     description:
-      'MLS and IDX costs per month and per year in 2026: IDX plugin plans, MLS license fees by board, MLS Grid and Trestle fees, and development rates, all sourced.',
+      'MLS IDX integration cost: IDX plugins run $49 to $149 a month, MLS license fees vary by board, plus what MLS Grid and Trestle charge. Every figure sourced.',
     datePublished: '2026-09-29',
     dateModified: '2026-10-09',
     service: 'mls-idx-integration',
@@ -645,9 +645,9 @@ export const guides: Guide[] = [
     },
     title: "NAR's November 2026 MLS Policy Changes: What IDX Developers and Brokerages Need to Know",
     // The brief's 56-character title exceeds the 60-character limit once the layout appends " | Peregrine IT".
-    metaTitle: 'NAR MLS Policy Changes (Nov 2026): IDX Guide',
+    metaTitle: 'NAR MLS Policy Changes: Copyright, Data Feeds',
     description:
-      'NAR approved four MLS policy changes on Nov 8, 2026: copyright, data-feed eligibility and permitted use. What changes for IDX sites and PropTech builds.',
+      'NAR MLS policy changes: an MLS may take up to a 50% copyright interest and set local data-feed rules. What brokers, vendors and developers must check.',
     datePublished: '2026-11-19',
     dateModified: '2026-11-19',
     service: 'mls-idx-integration',

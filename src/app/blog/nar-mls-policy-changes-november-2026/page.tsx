@@ -26,9 +26,29 @@ export default function Guide() {
       <p>
         On November 8, 2026 the National Association of REALTORS (NAR){' '}
         <Src href={NAR_PR}>announced that four MLS policy recommendations had been adopted at NAR NXT 2026</Src>.
-        These NAR MLS policy changes cover copyright in listing content, eligibility for MLS data feeds, the
-        permitted use of MLS data and who can sit on NAR&apos;s MLS committee.
+        These NAR MLS policy changes are:
       </p>
+      <ul>
+        <li>
+          <strong>Copyright in listing content.</strong> An MLS may require{' '}
+          <Src href={NAR_PR}>up to a 50% copyright interest in certain listing content</Src>.{' '}
+          <Src href={NAR_PR}>Optional for each MLS</Src>. Effective date: none published by NAR.
+        </li>
+        <li>
+          <strong>Eligibility for MLS data feeds.</strong> An MLS may set local eligibility and licensing
+          requirements, which must be <Src href={NAR_PR}>reasonable, objective and applied equally</Src>.{' '}
+          <Src href={NAR_PR}>Optional for each MLS</Src>. Effective date: none published by NAR.
+        </li>
+        <li>
+          <strong>Permitted use of MLS data.</strong> Use{' '}
+          <Src href={NAR_PR}>must follow the participation or data licensing agreement</Src>. NAR does not label
+          this one optional. Effective date: none published by NAR.
+        </li>
+        <li>
+          <strong>Who can sit on NAR&apos;s MLS committee.</strong> <Src href={NAR_PR}>Updated qualifications</Src>{' '}
+          for applicants. It does not affect MLS data.
+        </li>
+      </ul>
       <p>
         For IDX developers and brokerages, the main point is that two of the four, the copyright policy and the
         data feed policy, are <Src href={NAR_PR}>optional for each local MLS</Src>, and NAR has published no

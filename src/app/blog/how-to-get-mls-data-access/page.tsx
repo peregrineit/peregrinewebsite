@@ -7,7 +7,9 @@ export const metadata = guideMetadata(SLUG);
 // Sources checked 2026-09-30 on the MLS, NAR, RESO, MLS Grid, Trestle and Bridge pages. Platform details for
 // MLS Grid, Trestle, Bridge and CREA DDF re-read and extended on 2026-10-21; quotes are logged in
 // docs/content/sources/how-to-get-mls-data-access.md.
-const NAR_IDX = 'https://www.nar.realtor/handbook-on-multiple-listing-policy/advertising-print-and-electronic-section-1-internet-data-exchange-idx-policy-policy-statement-7-58';
+// NAR's web page for the IDX policy needs a member login. The same text, Policy Statement 7.58, is in the
+// public 2025 Handbook on Multiple Listing Policy PDF, which loaded without a login on 2026-12-21.
+const NAR_IDX = 'https://www.nar.realtor/sites/default/files/2025-01/PDF-HMLP-2025-Handbook-on-Multiple-Listing-Policy-2025-01-23.pdf';
 const NAR_VOW = 'https://www.nar.realtor/handbook-on-multiple-listing-policy/virtual-office-websites-policy-governing-use-of-mls-data-in-connection-with-internet-brokerage';
 const STELLAR = 'https://www.stellarmls.com/data-delivery';
 const ARMLS = 'https://armls.com/data-feeds-vendor-info';
@@ -44,7 +46,7 @@ export default function Guide() {
         MLSs license the same listings under different terms depending on how you will use them. The common categories:
       </p>
       <ul>
-        <li><strong>IDX</strong> (Internet Data Exchange) for public listing display on a broker&apos;s website. Under NAR policy, participants <Src href={NAR_IDX}>may not use IDX-provided listings for any purpose other than IDX display</Src>.</li>
+        <li><strong>IDX</strong> (Internet Data Exchange) for public listing display on a broker&apos;s website. Under NAR&apos;s IDX policy (Policy Statement 7.58 in its Handbook on Multiple Listing Policy), participants <Src href={NAR_IDX}>may not use IDX-provided listings for any purpose other than IDX display</Src>.</li>
         <li><strong>VOW</strong> (virtual office website) for registered consumers who have <Src href={NAR_VOW}>first established a lawful consumer-broker relationship</Src> with the broker; a broker <Src href={NAR_VOW}>may designate an &ldquo;Affiliated VOW Partner&rdquo; to operate a VOW</Src>.</li>
         <li><strong>Broker back-office</strong> or internal use, for CRMs, reporting and analytics. Stellar MLS requires that firm-internal and VOW applications <Src href={STELLAR}>reside behind a login and be non-accessible to the public</Src>.</li>
         <li><strong>Vendor or technology-provider</strong> licenses for companies whose product, used by MLS members, is built on the data. ARMLS describes vendors as companies that <Src href={ARMLS}>create products used by ARMLS subscribers that incorporate ARMLS data</Src>.</li>
@@ -123,7 +125,7 @@ export default function Guide() {
 
       <h2>Stay compliant after launch</h2>
       <ul>
-        <li><strong>Refresh:</strong> IDX displays must refresh <Src href={NAR_IDX}>not less frequently than every 12 hours</Src>; VOWs <Src href={NAR_VOW}>not less frequently than every three (3) days</Src>. In Canada, CREA DDF® websites must refresh <Src href={CREA}>at least once every twenty-four (24) hours</Src>.</li>
+        <li><strong>Refresh:</strong> IDX displays must refresh <Src href={NAR_IDX}>not less frequently than every twelve (12) hours</Src>; VOWs <Src href={NAR_VOW}>not less frequently than every three (3) days</Src>. In Canada, CREA DDF® websites must refresh <Src href={CREA}>at least once every twenty-four (24) hours</Src>.</li>
         <li><strong>Attribution:</strong> an IDX display <Src href={NAR_IDX}>must identify the listing firm, and the email or phone number</Src> provided by the listing participant.</li>
         <li><strong>Monitoring and audits:</strong> participants must <Src href={NAR_IDX}>give the MLS direct access for purposes of monitoring/ensuring compliance</Src>; an MLS may require an <Src href={NAR_VOW}>audit trail of registrants&apos; activity on the VOW</Src>; and Stellar vendor products are <Src href={STELLAR}>subject to routine data audit checks for compliance</Src>.</li>
       </ul>
@@ -140,7 +142,7 @@ export default function Guide() {
         { question: 'Can we get MLS data without a broker?', answer: ['Usually not directly. MLSs license data to companies that serve their members, and many require a member broker to sign or ratify the agreement. Stellar MLS, for example, requires ', ['a three-party agreement between the Broker, Vendor, and Stellar MLS', STELLAR], ', and Trestle notes that ', ['MLOs typically require a real estate broker or agent to ratify the contract', TRESTLE_FAQ], '.'] },
         { question: 'Does RESO provide MLS data?', answer: ['No. RESO publishes the data standards, but ', ['does not provide MLS data and directs data requests to MLSs', RESO_API], '.'] },
         { question: 'Do MLS Grid, Trestle or Bridge charge their own fees?', answer: ['It varies. MLS Grid says ', ['you will only pay the license fee required by your MLS', MLSGRID_FAQ], ', Bridge says it ', ['does not charge vendors and brokerages any additional service fees', BRIDGE_DOCS], ', and Trestle charges ', ['$30 to $175 per connection per month depending on the feed and customer', TRESTLE_PRICING], ' on top of MLS fees.'] },
-        { question: 'How often must listing data be refreshed?', answer: ['Under NAR policy, IDX displays must refresh ', ['not less frequently than every 12 hours', NAR_IDX], ' and VOWs ', ['not less frequently than every three (3) days', NAR_VOW], '. Individual MLSs can set their own rules, so check each license.'] },
+        { question: 'How often must listing data be refreshed?', answer: ['Under NAR policy, IDX displays must refresh ', ['not less frequently than every twelve (12) hours', NAR_IDX], ' and VOWs ', ['not less frequently than every three (3) days', NAR_VOW], '. Individual MLSs can set their own rules, so check each license.'] },
         { question: 'How long does MLS approval take?', answer: ['None of the MLS or platform pages cited in this guide publish an approval timeline. Approval usually involves a review of your application and a working product, for example Stellar MLS asks for the ', ['ability to demonstrate a fully working application', STELLAR], ', so ask each MLS how long its review takes.'] },
       ]} />
 
@@ -150,7 +152,9 @@ export default function Guide() {
         MLS Grid, Trestle, Bridge and CREA DDF® platform details were re-read on those providers&apos; own pages and
         extended. On that date NAR&apos;s
         policy handbook required a member login and NorthstarMLS&apos;s page could not be reached, so the NAR and
-        NorthstarMLS statements are as read on September 30. Policies and fees change and differ by MLS; confirm them
+        NorthstarMLS statements are as read on September 30. On December 21, 2026 the IDX policy statements were
+        checked against NAR&apos;s public 2025 Handbook on Multiple Listing Policy (Policy Statement 7.58), and the
+        IDX links now point to that PDF. Policies and fees change and differ by MLS; confirm them
         with each MLS before you apply.
       </p>
       <p>
