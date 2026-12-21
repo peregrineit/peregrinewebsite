@@ -4,7 +4,7 @@ import GuideLayout, { GuideFaq, Src, guideMetadata } from '../../components/Guid
 const SLUG = 'mls-idx-integration-cost';
 export const metadata = guideMetadata(SLUG);
 
-// Sources first checked 2026-09-29 and every figure re-checked against its page on 2026-10-09.
+// Sources first checked 2026-09-29 and every figure re-checked against its page on 2026-10-09 and 2026-12-21.
 const IDXB = 'https://www.idxbroker.com/compare-idx';
 const SHOWCASE = 'https://showcaseidx.com/pricing/';
 const BUDDY = 'https://www.buyingbuddy.com/pricing.php';
@@ -23,19 +23,39 @@ const NAR_790 = 'https://www.nar.realtor/handbook-on-multiple-listing-policy/ope
 const RESO = 'https://www.reso.org/reso-web-api/';
 const ARMLS_RETS = 'https://armls.com/rets-to-api';
 const CLUTCH = 'https://clutch.co/developers/pricing';
+// IDX fees by MLS: each figure read on the MLS's own page or document on 2026-12-21.
+const BRIGHT_IDX = 'https://www.brightmls.com/products/idx';
+const HAR_FORM = 'https://www.harconnect.com/wp-content/uploads/2024/10/2-Way-Third-Party-Services-Agreement-Blank.pdf';
+const SDMLS = 'https://sdmls.com/nmsubscribers/data-access/';
+const NTREIS = 'https://ntreis.net/dataaccess';
+const FMLS_FEES = 'https://www.fmls.com/marketplace-pricing/';
+const FMLS_INFO = 'https://fmls.com/marketplace-info';
+const MRED = 'https://ww2.mredllc.com/data-delivery/idx-vow/';
+const MARIS = 'https://marismls.com/news/headlines/press-release-mid-america-regional-information-systems-inc-introduces-broker-profit-sharing';
 
 export default function Guide() {
   return (
     <GuideLayout slug={SLUG}>
       <h2>The short answer</h2>
       <p>
-        MLS and IDX integration costs come from three places: the <strong>MLS</strong> (data license fees, which vary
-        widely by board and by how you use the data), a <strong>data vendor or IDX provider</strong> if you use one
-        (monthly subscriptions), and <strong>development</strong> if you build your own search, website or pipeline.
-        An agent or small brokerage that only needs listings on its website can usually use an IDX plugin for a monthly
-        subscription. A brokerage or proptech company that needs listing data inside its own product, from one or several
-        MLS boards, pays MLS license fees, often a data vendor, and the cost of building and running the pipeline.
+        MLS and IDX integration cost has four lines. These are published prices; each is sourced in the sections
+        below.
       </p>
+      <ul>
+        <li><strong>IDX plugin or hosted IDX site:</strong> <Src href={BUDDY}>$49 per month</Src> to <Src href={IDXB}>$149 per month</Src>, which is $588 to $1,788 a year before setup and MLS pass-through fees.</li>
+        <li><strong>MLS or board fee for your own feed:</strong> set by each board. A broker license runs from <Src href={ARMLS}>five free feeds</Src> (ARMLS) to <Src href={MLSPIN}>$100 per month</Src> (MLS PIN). A vendor product license runs from <Src href={MLSPIN}>$525 per month</Src> (MLS PIN) to <Src href={ARMLS}>$1,000 to $1,500 per product per month</Src> (ARMLS). See <a href="#idx-fees-by-mls">IDX fees by MLS</a>.</li>
+        <li><strong>Feed platform:</strong> MLS Grid adds <Src href={MLSGRID}>no fee beyond your MLS&apos;s license fee</Src>. Trestle charges <Src href={TRESTLE}>$30 per month for broker data feeds</Src>.</li>
+        <li><strong>Build:</strong> billed by the hour. Clutch reports <Src href={CLUTCH}>$25 to $49</Src> in India, <Src href={CLUTCH}>$50 to $99</Src> in the United States and <Src href={CLUTCH}>$100 to $149</Src> in Canada. There is no reliable fixed price.</li>
+        <li><strong>Running it afterwards:</strong> the platform and MLS fees above recur every month or year. This guide puts no figure on maintenance work, because it depends on the number of boards and how fresh the data must be.</li>
+      </ul>
+      <p>
+        <strong>A typical year:</strong> an agent or small brokerage using an IDX plugin pays about $588 to $1,788 at
+        published prices, which is our arithmetic on the monthly plans. A brokerage or proptech company that puts MLS
+        data into its own product pays the MLS license, often a feed platform, and the build, so its total depends on
+        the boards and cannot be given as one range. To total the fees for your own setup, use the{' '}
+        <Link href="/tools/mls-idx-cost-calculator">MLS and IDX cost calculator</Link>.
+      </p>
+      <p className="cp-note">Fees last checked: December 21, 2026.</p>
 
       <h2>MLS and IDX cost at a glance</h2>
       <p>
@@ -115,13 +135,42 @@ export default function Guide() {
         licenses, broker sponsorship, agreements and approval steps.
       </p>
 
-      <h3>RESO Web API data vendors</h3>
+      <h2 id="idx-fees-by-mls">IDX fees by MLS</h2>
+      <p>
+        What nine MLSs publish about their own IDX and data fees, each read on the MLS&apos;s own page or document on
+        December 21, 2026.
+      </p>
+      <div className="cp-table-wrap cp-table-wide">
+        <table>
+          <thead><tr><th>MLS</th><th>IDX or data fee</th><th>Who pays</th><th>Source</th><th>Checked</th></tr></thead>
+          <tbody>
+            <tr><td>Stellar MLS (MFRMLS)</td><td>Stellar&apos;s page gives no fee for an IDX feed. Broker back-office or VOW feed: $450 per office per year, capped at $7,500. Vendor product: $7,500 per product per year, $2,500 for each additional product.</td><td>Broker for office feeds; vendor for a vendor product</td><td><Src href={STELLAR}>Stellar MLS: data delivery</Src></td><td>Dec 21, 2026</td></tr>
+            <tr><td>HAR (Houston)</td><td>IDX feed of active listings: $350 one-time setup and $500 a year. VOW feed: $500 setup and $1,200 a year. Per HAR agreement form, version 2022c; confirm current fee with HAR.</td><td>Broker</td><td><Src href={HAR_FORM}>HAR: data license agreement form</Src></td><td>Dec 21, 2026</td></tr>
+            <tr><td>SDMLS (San Diego)</td><td>IDX Feed (API): $40 a month. Vendor Access Fee: $349 a month. IDX Client Access: $19 a month per agent or brokerage. Per-request fees are not published.</td><td>Vendor</td><td><Src href={SDMLS}>SDMLS: data access</Src></td><td>Dec 21, 2026</td></tr>
+            <tr><td>ARMLS (Arizona)</td><td>Five free feeds per brokerage; additional feeds $150 a month each. Vendor product: typically $1,000 to $1,500 per product per month.</td><td>Broker or subscriber for extra feeds; vendor for a vendor product</td><td><Src href={ARMLS}>ARMLS: data feeds and vendor information</Src></td><td>Dec 21, 2026</td></tr>
+            <tr><td>NTREIS (North Texas)</td><td>New vendor setup: $500 one-time. Then $36 per customer per month, capped at $2,400 a month. Broker Only feeds have no NTREIS fee. Trestle&apos;s platform fee is separate.</td><td>Vendor, paid through Trestle</td><td><Src href={NTREIS}>NTREIS: data access</Src></td><td>Dec 21, 2026</td></tr>
+            <tr><td>FMLS (Georgia)</td><td>Third-party vendors: $250 application fee, then a monthly fee per subscribed FMLS member, $0 for the first two and $22 each for the third to tenth, falling by tier after that. Per FMLS schedule dated August 2019; confirm with FMLS.</td><td>Vendor. The application fee is waived for a member brokerage&apos;s own product</td><td><Src href={FMLS_FEES}>FMLS: vendor data access fee exhibit</Src></td><td>Dec 21, 2026</td></tr>
+            <tr><td>MRED (Chicago)</td><td>Not published; confirm with the MLS. MRED sends IDX requests to MLS Grid.</td><td>Not stated</td><td><Src href={MRED}>MRED: IDX and VOW data delivery</Src></td><td>Dec 21, 2026</td></tr>
+            <tr><td>MARIS (St. Louis)</td><td>Direct to Broker feed for IDX, VOW or back office: $100, $150 or $550 a month, by API requests per month. Vendor feed: $0 under 10,000 requests a month, then $200 to $1,000. Per MARIS release dated March 4, 2025; confirm current fee with MARIS.</td><td>Broker for a broker feed; vendor for a vendor feed</td><td><Src href={MARIS}>MARIS: tiered data feed release</Src></td><td>Dec 21, 2026</td></tr>
+            <tr><td>Bright MLS (Mid-Atlantic)</td><td>IDX feed for an individual website or product: $10 a month, or $12.50 a month for two or more. Direct API pricing is not published.</td><td>Subscriber</td><td><Src href={BRIGHT_IDX}>Bright MLS: IDX</Src></td><td>Dec 21, 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Most of these fees are charged to the vendor or the broker, not to the agent, and an IDX vendor&apos;s own
+        subscription comes on top. HAR&apos;s figures are on an agreement form marked version 2022c, FMLS&apos;s schedule
+        is dated 2019 and MARIS&apos;s table is from a 2025 release, so confirm those three with the MLS before you
+        budget. The fee section of FMLS&apos;s vendor information page <Src href={FMLS_INFO}>states the application
+        fee and the waiver</Src>.
+      </p>
+
+      <h2>MLS Grid and Trestle pricing, and other RESO Web API data vendors</h2>
       <p>
         Many MLSs deliver data through a platform or aggregator rather than directly. These add their own fees on top of
         the MLS license, or none at all:
       </p>
       <ul>
-        <li><strong>Trestle (Cotality):</strong> <Src href={TRESTLE}>$30 per month for broker data feeds and $100 per month for other feeds</Src>. Technology providers pay <Src href={TRESTLE}>$100 to $175 per connection per month</Src> depending on volume, plus the MLS&apos;s own fees.</li>
+        <li><strong>Trestle (Cotality):</strong> <Src href={TRESTLE}>$30 per month for broker data feeds and $100 per month for other feeds</Src>. Technology providers pay <Src href={TRESTLE}>$100 to $175 per connection per month</Src> depending on volume, plus the MLS&apos;s own fees. Trestle says that connection fee <Src href={TRESTLE}>will increase 5% across all tiers from January 2027</Src>, to $105 to $183.</li>
         <li><strong>MLS Grid:</strong> <Src href={MLSGRID}>states that you only pay the license fee your MLS requires</Src>.</li>
         <li><strong>SimplyRETS:</strong> <Src href={SIMPLYRETS}>$49, $99 or $199 per month, plus a one-time $99 connection fee per feed</Src>.</li>
         <li><strong>Repliers:</strong> <Src href={REPLIERS}>free Preview plan, then $199, $299 or $399 per month</Src> for one MLS.</li>
@@ -210,8 +259,9 @@ export default function Guide() {
 
       <p className="cp-note">
         Prices were taken from the vendors&apos; and MLSs&apos; public pages on September 29, 2026 and re-checked on
-        October 9, 2026. NAR&apos;s policy handbook pages required a member login when we re-checked, so the NAR
-        statements here are as read on September 29. Fees change, and many
+        October 9, 2026 and December 21, 2026. The IDX fees by MLS table was compiled on December 21, 2026. On that
+        date Realtyna&apos;s page showed $425 beside its $850 setup figure. NAR&apos;s policy handbook pages required a
+        member login when we re-checked, so the NAR statements here are as read on September 29. Fees change, and many
         MLSs publish different rates for brokers and vendors, so confirm current pricing with each provider.
       </p>
       <p>
