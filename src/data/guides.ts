@@ -31,9 +31,9 @@ export const guides: Guide[] = [
       text: 'Tell us which MLS boards you need and what you are building on top. We will tell you which feeds, vendors and license types apply before you budget.',
     },
     title: 'MLS and IDX Integration Cost in 2026: Monthly and Yearly Fees by Vendor and MLS',
-    metaTitle: 'MLS IDX Integration Cost: $49–$149 per Month',
+    metaTitle: 'MLS & IDX Cost per Month and per Year, by MLS',
     description:
-      'MLS IDX integration cost: IDX plugins run $49 to $149 a month, MLS license fees vary by board, plus what MLS Grid and Trestle charge. Every figure sourced.',
+      'MLS and IDX costs per month and per year: IDX plugins run $49 to $149 a month, MLS license fees vary by board, plus what MLS Grid and Trestle charge.',
     datePublished: '2026-09-29',
     dateModified: '2026-10-09',
     service: 'mls-idx-integration',
