@@ -89,7 +89,7 @@ export const guides: Guide[] = [
   },
   {
     slug: 'investor-portal-vs-file-sharing',
-    related: ['investor-portal-security-checklist', 'cost-to-build-a-real-estate-platform'],
+    related: ['investor-portal-security-checklist', 'investor-portal-provider-security-questions', 'cost-to-build-a-real-estate-platform'],
     cta: {
       heading: 'Outgrowing Shared Folders for Investor Reporting?',
       text: 'Tell us how your funds and investors are structured and what you send each quarter. An engineer will tell you whether an off-the-shelf portal fits or a custom one is worth it.',
@@ -256,17 +256,17 @@ export const guides: Guide[] = [
   {
     slug: 'investor-portal-security-checklist',
     hero: 'Illustration: a shield with a padlock and four checklist items: access by role and entity, watermarked documents, audit trail, sessions and sign-in.',
-    related: ['investor-portal-vs-file-sharing', 'cost-to-build-a-real-estate-platform'],
+    related: ['investor-portal-provider-security-questions', 'investor-portal-vs-file-sharing', 'cost-to-build-a-real-estate-platform'],
     cta: {
       heading: 'Specifying or Reviewing an Investor Portal?',
       text: 'Tell us how your funds, entities and investor roles are structured and what the portal has to hold. An engineer will walk through the access model and the controls it needs.',
     },
-    title: 'Investor Portal Security Checklist: Threats, Controls and Questions to Ask',
-    metaTitle: 'Investor Portal Security Design Checklist',
+    title: 'Investor Portal Security Checklist: Access, Audit Trail and Document Controls',
+    metaTitle: 'Investor Portal Security Checklist: 12 Items',
     description:
-      'A security design checklist for LP portals: access model, threat-to-control table, MFA and session settings, audit trail and vendor questions, with sources.',
+      'What a secure investor portal needs: 12 controls with a test for each, the audit features to log, investor-level access and a safe LP report migration.',
     datePublished: '2026-10-10',
-    dateModified: '2026-10-10',
+    dateModified: '2026-12-30',
     service: 'investor-portal-development',
     caseStudy: 'proptech-investor-portal',
   },
@@ -671,6 +671,23 @@ export const guides: Guide[] = [
     dateModified: '2026-11-19',
     service: 'mls-idx-integration',
     caseStudy: 'w3re-ai-real-estate-platform',
+  },
+  {
+    slug: 'investor-portal-provider-security-questions',
+    hero: 'Illustration: a list of questions on a clipboard, each connected to an investor portal window, where some answers are ticked and one is flagged.',
+    related: ['investor-portal-security-checklist', 'investor-portal-vs-file-sharing'],
+    cta: {
+      heading: 'Comparing Investor Portal Providers?',
+      text: 'Send us the questions that matter to your compliance team, along with how your funds and investor roles are structured. An engineer will answer them one by one.',
+    },
+    title: 'Investor Portal Security: 26 Questions to Ask a Provider Before You Sign',
+    metaTitle: 'Investor Portal Security: Provider Questions',
+    description:
+      'Choosing an investor portal? 26 security questions to send a provider, with what a good answer includes, the red flags and the evidence to request.',
+    datePublished: '2026-12-30',
+    dateModified: '2026-12-30',
+    service: 'investor-portal-development',
+    caseStudy: 'proptech-investor-portal',
   },
 ];
 

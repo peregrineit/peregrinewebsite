@@ -299,7 +299,9 @@ export default function PropTechInvestorPortal() {
             The watermarking system was a key security requirement. Every document viewed or downloaded
             is automatically watermarked with the investor&apos;s name, access timestamp, and a unique
             tracking ID. This creates a forensic trail — if a confidential document leaks, the firm can
-            trace exactly which investor&apos;s copy was shared, and when they accessed it.
+            trace exactly which investor&apos;s copy was shared, and when they accessed it. Our{' '}
+            <Link href="/blog/investor-portal-security-checklist">investor portal security checklist</Link>{' '}
+            covers controls like these, with a test for each.
           </p>
         </div>
 

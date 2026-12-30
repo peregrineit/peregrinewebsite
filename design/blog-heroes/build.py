@@ -402,6 +402,29 @@ ai_search = page("Guide · AI and MLS data", "Building <em>AI Home Search</em> o
 .ly i{position:absolute;left:18px;top:17px;width:36px;height:36px;border-radius:50%;border:2px solid #22d3ee;color:#a5f3fc;font-style:normal;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
 .l1{top:6px}.l2{top:88px}.l3{top:170px}.l4{top:252px}.l5{top:334px}.l4 i{border-color:#fbbf24;color:#fde68a}""")
 PAGES["ai-home-search-mls-data-architecture"] = ai_search
+
+# 2026-12-30: provider security questions. An illustration only, with no text in the image: a clipboard of
+# questions, each wired to an investor portal window, two answers ticked and one flagged.
+def _question(y, color):
+    return f"""<g transform="translate(150 {y})"><circle cx="26" cy="26" r="26" fill="{color}" opacity=".16"/><circle cx="26" cy="26" r="26" fill="none" stroke="{color}" stroke-width="3"/>
+<path d="M18 21 a8 8 0 1 1 11.5 7.2 c-2.6 1.4 -3.5 2.6 -3.5 5" fill="none" stroke="{color}" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="40" r="2.8" fill="{color}"/>
+<rect x="72" y="10" width="170" height="11" rx="5.5" fill="#cbd5e1"/><rect x="72" y="32" width="112" height="9" rx="4.5" fill="#475569"/></g>"""
+def _answer(y, color, mark):
+    return f"""<g transform="translate(690 {y})"><rect width="380" height="76" rx="16" fill="#162240" stroke="#2f4166" stroke-width="2"/>
+<circle cx="40" cy="38" r="17" fill="#334767"/><circle cx="40" cy="33" r="6" fill="#94a3b8"/><path d="M29 47 a11 9 0 0 1 22 0" fill="#94a3b8"/>
+<rect x="74" y="22" width="150" height="11" rx="5.5" fill="#cbd5e1"/><rect x="74" y="44" width="96" height="9" rx="4.5" fill="#475569"/>
+<circle cx="334" cy="38" r="20" fill="{color}"/><path d="{mark}" fill="none" stroke="#06121f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>"""
+_tick, _bang = "M325 38 l7 7 l12 -14", "M334 28 v11 M334 47 v.5"
+PAGES["investor-portal-provider-security-questions"] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200">
+<title>Guide · Provider security questions</title><style>{CSS}svg{{position:absolute;inset:0}}</style></head><body><div class="bg"></div><div class="grid"></div>
+<svg width="1200" height="630" viewBox="0 0 1200 630" aria-hidden="true"><defs><linearGradient id="q" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
+<rect x="110" y="92" width="350" height="458" rx="26" fill="#0f1a34" stroke="url(#q)" stroke-width="4"/><rect x="215" y="66" width="140" height="52" rx="16" fill="url(#q)"/><circle cx="285" cy="92" r="9" fill="#0b1630"/>
+{_question(172, "#22d3ee")}{_question(296, "#818cf8")}{_question(420, "#fbbf24")}
+<g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 11"><path d="M474 198 C570 198 570 232 676 232" stroke="#22d3ee"/><path d="M474 322 C570 322 570 332 676 332" stroke="#818cf8"/><path d="M474 446 C570 446 570 432 676 432" stroke="#fbbf24"/></g>
+<rect x="650" y="92" width="460" height="458" rx="26" fill="#0f1a34" stroke="#3b4f78" stroke-width="3"/><path d="M650 156 H1110" stroke="#3b4f78" stroke-width="3"/>
+<circle cx="686" cy="125" r="8" fill="#475569"/><circle cx="712" cy="125" r="8" fill="#475569"/><circle cx="738" cy="125" r="8" fill="#475569"/><rect x="780" y="114" width="230" height="22" rx="11" fill="#1c2a4a"/>
+{_answer(194, "#22d3ee", _tick)}{_answer(294, "#818cf8", _tick)}{_answer(394, "#fbbf24", _bang)}
+<rect x="690" y="500" width="150" height="11" rx="5.5" fill="#334767"/><rect x="856" y="500" width="90" height="11" rx="5.5" fill="#263656"/></svg></body></html>"""
 if __name__ == "__main__":
     PAGES["self-storage-access-control-integration"] = access
     PAGES["self-storage-software-migration"] = storage_migration
