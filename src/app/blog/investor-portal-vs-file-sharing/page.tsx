@@ -92,6 +92,11 @@ export default function Guide() {
         <li><strong>Microsoft 365:</strong> the audit log records events such as <Src href={MS_AUDIT_ACTIVITIES}>a user accessing a file or downloading a document</Src>, and <Src href={MS_AUDIT}>Audit (Standard) retains records for 180 days</Src>.</li>
       </ul>
 
+      <p>
+        For what a complete access log should hold, see the audit section of our{' '}
+        <Link href="/blog/investor-portal-security-checklist">investor portal security checklist</Link>.
+      </p>
+
       <h3>Watermarking is limited or sits on the top plan</h3>
       <ul>
         <li><strong>Box</strong> has a per-viewer watermark showing the viewer&apos;s email or IP address and the access time, but <Src href={BOX_WATERMARK}>watermarking is available only for Box Enterprise plans and above</Src>.</li>
@@ -188,7 +193,8 @@ export default function Guide() {
       </div>
       <p>
         For most sponsors one of these is the right next step after file sharing: they are running products with
-        support, and none of them needs a development project.
+        support, and none of them needs a development project. Before you sign with one, send it these{' '}
+        <Link href="/blog/investor-portal-provider-security-questions">security questions for portal providers</Link>.
       </p>
 
       <h2>When a custom portal makes sense</h2>

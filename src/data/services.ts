@@ -551,7 +551,18 @@ const coreServiceList: Service[] = [
     caseStudies: [
       { slug: 'proptech-investor-portal', note: 'A role-based investor portal for a real estate development firm with a $450M portfolio and 280+ investors: watermarked documents, capital calls through DocuSign and automated quarterly reporting.' },
     ],
-    guides: ['investor-portal-vs-file-sharing', 'investor-portal-security-checklist'],
+    sections: [
+      {
+        id: 'security',
+        placement: 'build',
+        label: 'Security',
+        heading: 'What Should You Settle About Security First?',
+        paragraphs: [
+          'Two guides help before you choose a team or write a specification. The [investor portal security checklist](/blog/investor-portal-security-checklist) lists the controls a portal needs, with a test for each. The [security questions to ask a provider](/blog/investor-portal-provider-security-questions) cover evidence, contract terms and red flags, and apply to us as much as to anyone else.',
+        ],
+      },
+    ],
+    guides: ['investor-portal-vs-file-sharing', 'investor-portal-security-checklist', 'investor-portal-provider-security-questions'],
     answers: {
       includes:
         'Peregrine\'s investor portal development covers role-based access modeled on your fund, co-investment and SPV structure, a document library with per-investor watermarking and an audit trail, capital calls and subscription documents with e-signature, automated distribution and performance reporting, an investor dashboard, and migration of your existing documents and investor records.',

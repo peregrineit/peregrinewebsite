@@ -4,73 +4,98 @@ import GuideLayout, { GuideFaq, Src, guideMetadata } from '../../components/Guid
 const SLUG = 'investor-portal-security-checklist';
 export const metadata = guideMetadata(SLUG);
 
-// Sources fetched and checked 2026-10-10; the sentence relied on for each link is logged in
-// docs/growth/content/SOURCES-investor-portal-security-checklist.md. ASVS requirement numbers
-// are from version 5.0.0 (tag v5.0.0 on GitHub). sec.gov returned HTTP 403 on that date, so the
-// guide states no US regulatory requirement; those points are written as questions for counsel.
-// Nothing here says or implies that Peregrine or any portal it built is certified, audited or
-// compliant with a standard. Case-study facts are as the current case-study page states them.
+// Every quoted source re-read 2026-12-30. ASVS requirement numbers are from version 5.0.0
+// (tag v5.0.0 on GitHub). This page covers what a portal must have; what to ask a provider is in
+// investor-portal-provider-security-questions. Case-study facts are as the case-study page states them.
 const ASVS = 'https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/';
 const ASVS_ABOUT = `${ASVS}0x03-What-is-the-ASVS.md`;
-const ASVS_PROJECT = 'https://owasp.org/www-project-application-security-verification-standard/';
+const ASVS_PROJECT = 'https://asvs.owasp.org/';
 const ASVS_CERT = `${ASVS}0x04-Assessment_and_Certification.md`;
 const V2 = `${ASVS}0x11-V2-Validation-and-Business-Logic.md`;
 const V5 = `${ASVS}0x14-V5-File-Handling.md`;
 const V6 = `${ASVS}0x15-V6-Authentication.md`;
 const V7 = `${ASVS}0x16-V7-Session-Management.md`;
 const V8 = `${ASVS}0x17-V8-Authorization.md`;
+const V12 = `${ASVS}0x21-V12-Secure-Communication.md`;
 const V14 = `${ASVS}0x23-V14-Data-Protection.md`;
 const V16 = `${ASVS}0x25-V16-Security-Logging-and-Error-Handling.md`;
-const TOP10 = 'https://owasp.org/Top10/2025/';
-const A01 = 'https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/';
-const A07 = 'https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/';
-const A09 = 'https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/';
+const TOP10 = 'https://top10.owasp.org/2025/';
+const A01 = 'https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/';
+const A07 = 'https://top10.owasp.org/2025/A07_2025-Authentication_Failures/';
+const A09 = 'https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/';
 const NIST_B = 'https://pages.nist.gov/800-63-4/sp800-63b.html';
 const NIST_HOME = 'https://pages.nist.gov/800-63-4/';
+const EDPB_TRANSFERS = 'https://www.edpb.europa.eu/sme/be-compliant/international-data-transfers_en';
+const PROVIDER_QUESTIONS = '/blog/investor-portal-provider-security-questions';
 
 export default function Guide() {
   return (
     <GuideLayout slug={SLUG}>
-      <h2>The short answer</h2>
+      <h2>What does a secure investor portal need?</h2>
+      <p>A secure investor portal needs these twelve things. Each has a test in the <a href="#copy-checklist">table near the end</a>.</p>
+      <ol style={{ listStyle: 'decimal' }}>
+        <li><strong>Multi-factor sign-in</strong> for every account, including staff and administrators.</li>
+        <li><strong>Access by entity, role and document</strong>, so each investor sees only their own funds and files.</li>
+        <li><strong>Permission checks on the server</strong> for every record and file, not only in the interface.</li>
+        <li><strong>Encryption</strong> in transit and at rest, backups included.</li>
+        <li><strong>Short-lived download links</strong> and limits on bulk export.</li>
+        <li><strong>Watermarks</strong> that name the investor on each viewed or downloaded copy.</li>
+        <li><strong>An audit trail</strong> of every sign-in, view, download, permission change and admin action.</li>
+        <li><strong>Logs nobody can edit</strong>, with a set retention period and an export you can run yourself.</li>
+        <li><strong>Session limits</strong>, and access that ends at once when a person leaves.</li>
+        <li><strong>A second approver</strong> for capital calls and changes to bank details.</li>
+        <li><strong>A known data location</strong>, restores that have been tested, and deletion rules.</li>
+        <li><strong>A penetration test</strong> before launch and after major changes.</li>
+      </ol>
       <p>
-        An investor portal fails in one of a small number of ways: an investor sees another investor&apos;s
-        documents, an account is taken over, a document leaves and cannot be traced, or nobody can show afterwards
-        who saw what. This checklist maps each of those threats to a control, to the requirement in a public
-        standard that describes it, and to a test you can run or ask a vendor to demonstrate. It applies equally
-        to a portal you buy and one you commission. Whether you need a portal at all is a different question,
-        covered in <Link href="/blog/investor-portal-vs-file-sharing">investor portal vs file sharing</Link>.
+        The list applies equally to a portal you buy and one you commission. If you are choosing a provider, use
+        our <Link href={PROVIDER_QUESTIONS}>security questions to ask an investor portal provider</Link>. If you
+        are not sure you need a portal yet, start with{' '}
+        <Link href="/blog/investor-portal-vs-file-sharing">investor portal vs file sharing</Link>.
       </p>
 
-      <h2>The standards this checklist uses</h2>
-      <ul>
-        <li>
-          <strong>OWASP ASVS 5.0.0.</strong> The Application Security Verification Standard is a list of testable
-          requirements; <Src href={ASVS_PROJECT}>the latest stable version is 5.0.0</Src>. It defines{' '}
-          <Src href={ASVS_ABOUT}>three security verification levels</Src> and says of Level 2 that{' '}
-          <Src href={ASVS_ABOUT}>most applications should be striving to achieve this level of security</Src>.
-          Requirement numbers below use the form OWASP recommends, with the version in front, because{' '}
-          <Src href={ASVS_PROJECT}>identifiers may change between versions of the standard</Src>.
-        </li>
-        <li>
-          <strong>OWASP Top 10:2025.</strong> The <Src href={TOP10}>current list</Src> puts Broken Access Control
-          first, and reports that <Src href={A01}>100% of the applications tested were found to have some form of broken access control</Src>.
-          For a portal whose whole job is showing each investor only their own records, that is the risk to
-          design around.
-        </li>
-        <li>
-          <strong>NIST SP 800-63B-4.</strong> NIST&apos;s authentication guideline;{' '}
-          <Src href={NIST_HOME}>the final version of Revision 4 was released in July 2025</Src>. It is written for
-          US government systems, and is used here as a public benchmark, not as a rule that binds a private fund.
-        </li>
+      <h2 id="audit-features">What audit features does a secure investor portal need?</h2>
+      <p>
+        A secure investor portal needs an audit trail that records who opened, downloaded or changed what, when and
+        from where, and that nobody can quietly alter. The features to require:
+      </p>
+      <ul className="cp-checklist">
+        <li><strong>Document access:</strong> every view, download, export, signature and share, with the document ID and version.</li>
+        <li><strong>Identity:</strong> the user, the entity they acted for, their role, and whether they acted as a delegate.</li>
+        <li><strong>Time and place:</strong> a timestamp in UTC or with an offset, from synchronized clocks (<Src href={V16}>v5.0.0-16.2.2</Src>), plus IP address and device or session identifier.</li>
+        <li><strong>Permission changes:</strong> who granted, changed or removed access, for whom, with the old and new value.</li>
+        <li><strong>Sign-ins:</strong> <Src href={V16}>successful and unsuccessful attempts</Src> (v5.0.0-16.3.1), with an alert for unusual ones, such as <Src href={V6}>an unusual location or client</Src> (v5.0.0-6.3.5).</li>
+        <li><strong>Refusals:</strong> blocked requests as well as allowed ones. The Top 10 advises: <Src href={A01}>log access control failures and alert admins when appropriate</Src>.</li>
+        <li><strong>Administrator actions:</strong> role grants, delegation, account disablement, document replacement, and impersonation if the product has it.</li>
+        <li><strong>Watermark ID:</strong> the identifier printed on any file that left the system.</li>
+        <li><strong>Export:</strong> an extract by investor, document or date range that your team or auditor can run without an engineer.</li>
+        <li><strong>Retention:</strong> a written period for keeping logs. ASVS asks for an inventory that states <Src href={V16}>for how long logs are kept</Src> (v5.0.0-16.1.1).</li>
+        <li><strong>Tamper resistance:</strong> logs <Src href={V16}>protected from unauthorized access</Src> that cannot be modified (v5.0.0-16.4.2), sent <Src href={V16}>to a logically separate system</Src> so a breach of the portal does not reach them (v5.0.0-16.4.3).</li>
       </ul>
       <p>
-        These are design and verification references. Meeting a requirement in this checklist is not a
-        certification: OWASP itself{' '}
-        <Src href={ASVS_CERT}>does not certify any vendors, verifiers, or software</Src>, and advises caution about
-        third-party claims of ASVS certification.
+        Keep passwords and session tokens out of the log itself (v5.0.0-16.2.5). An audit trail that leaks
+        credentials becomes a second problem.
       </p>
 
-      <h2>Start with the access model</h2>
+      <h2>How do you prove who accessed which documents?</h2>
+      <p>
+        During fundraising the question is usually narrow: which prospective investors opened this version of the
+        offering memorandum, and when? To answer it months later, the portal has to tie three records together: a
+        named account, a specific document version, and a watermark ID on the copy that person received.
+      </p>
+      <p>
+        That rules out shared logins and &ldquo;anyone with the link&rdquo; data rooms, because neither identifies a
+        person. Give each prospect an individual account, log the view as well as the download, and keep every
+        version of a document you replace. The report you want is one row per access: name, firm, document,
+        version, time and watermark ID. It should come from the{' '}
+        <a href="#audit-features">audit features above</a>, not from someone&apos;s inbox.
+      </p>
+      <p>
+        One limit to state plainly: a log proves that an account opened a file, not that the person read it, or that
+        nobody was looking over their shoulder.
+      </p>
+
+      <h2>How do you limit each investor to their own data?</h2>
       <p>
         Every other control depends on a written answer to &ldquo;who may see what&rdquo;. ASVS asks for this as
         documentation first: rules for{' '}
@@ -101,8 +126,18 @@ export default function Guide() {
         </table>
       </div>
 
-      <h2>Threats, controls and how to verify them</h2>
+      <p>With the roles settled, five controls keep each investor inside their own boundary:</p>
+      <ul className="cp-checklist">
+        <li><strong>Entity scope:</strong> every query and file request is filtered by the entities the signed-in person may act for.</li>
+        <li><strong>Document-level permission:</strong> being in a fund does not open every document in it. Side letters and tax forms need their own rule.</li>
+        <li><strong>Watermarking:</strong> each copy carries the identity of the investor who opened it.</li>
+        <li><strong>Link expiry:</strong> a download link stops working soon after it is issued, so a forwarded one is of little use.</li>
+        <li><strong>MFA and single sign-on:</strong> a second factor for investors; SSO for your own staff, so leaving the firm also closes the portal.</li>
+      </ul>
+
+      <h2>Threats, controls and the standard behind each</h2>
       <p>
+        The detailed version, for whoever builds or tests the portal.
         ASVS numbers are version 5.0.0; the level each requirement first applies at is in brackets.
       </p>
       <div className="cp-table-wrap cp-table-wide">
@@ -229,27 +264,6 @@ export default function Guide() {
         <li>Set retention: ASVS expects that <Src href={V14}>outdated or unnecessary sensitive data is deleted on a defined schedule</Src> (v5.0.0-14.2.7, Level 3). What you must keep, and for how long, is a question for counsel.</li>
       </ul>
 
-      <h2>The audit trail</h2>
-      <p>
-        An audit trail is useful only if it answers a specific question months later. Record at least:
-      </p>
-      <ul className="cp-checklist">
-        <li>Who: user, the entity they acted for, role, and whether they acted as a delegate.</li>
-        <li>What: document or record ID and version, and the action (viewed, downloaded, exported, signed, shared, permission changed).</li>
-        <li>When: in UTC or with an offset, from synchronized clocks (<Src href={V16}>v5.0.0-16.2.2</Src>).</li>
-        <li>Where: IP address and device or session identifier.</li>
-        <li>The watermark ID for any file that left the system.</li>
-        <li>Refusals as well as successes. The Top 10 advises: <Src href={A01}>log access control failures and alert admins when appropriate</Src>.</li>
-        <li>Administrator actions: role grants, delegation, account disablement, impersonation if the product has it.</li>
-      </ul>
-      <p>
-        Then protect it. Logs should go{' '}
-        <Src href={V16}>to a logically separate system, so that if the application is breached the logs are not compromised</Src>{' '}
-        (v5.0.0-16.4.3), must not contain credentials or session tokens in the clear (v5.0.0-16.2.5), and need a
-        stated retention period (v5.0.0-16.1.1). Investors and auditors should be able to get an extract without an
-        engineer.
-      </p>
-
       <h2>E-signature and capital call flows</h2>
       <ul className="cp-checklist">
         <li>The signer is authenticated in the portal before the signing session starts; the signing link is not usable by whoever holds the email.</li>
@@ -265,70 +279,118 @@ export default function Guide() {
         question. Ask counsel; this guide does not answer it.
       </p>
 
-      <h2>Questions to ask a vendor or a development team</h2>
+      <h2>Data residency, backups and retention</h2>
       <p>
-        Ask for the document, not the adjective. Ask the same questions of an internal team or of us.
+        Private equity and real estate funds often have investors in several countries, so &ldquo;where is the
+        data?&rdquo; needs an answer for four things, not one: documents, databases, backups and logs. Decide each of
+        these before the portal holds real records:
       </p>
-      <h3>Incidents and breaches</h3>
-      <ul>
-        <li>Do you have a written incident response plan? Who decides that an event is a breach, and how soon are we told?</li>
-        <li>What will you give us after an incident: affected accounts, documents accessed, time range, from which logs?</li>
-        <li>How long are access logs kept, and can we export them ourselves?</li>
-        <li>When did you last restore from backup as a test, and how long did it take?</li>
-        <li>Which third parties process our investors&apos; data (hosting, email, e-signature, analytics), and what does each receive? ASVS asks that sensitive data <Src href={V14}>is not sent to untrusted parties such as user trackers</Src> (v5.0.0-14.2.3).</li>
-      </ul>
-      <h3>Assurance</h3>
-      <ul>
-        <li>Has the application been assessed against ASVS? Which version and level, by whom, and may we see the report?</li>
-        <li>Is there an independent audit report or penetration test we can read under NDA, and what was its scope and date?</li>
-        <li>Show us the ID-swap test from the table above, live, on a test tenant.</li>
-        <li>How is your own staff&apos;s access to production data granted, logged and reviewed?</li>
-      </ul>
-      <h3>Data location and exit</h3>
-      <ul>
-        <li>In which country and with which provider are documents, databases, backups and logs stored? Does support staff access them from elsewhere?</li>
-        <li>Can we choose the region, and will it change without notice?</li>
-        <li>On termination, in what format do we get our data and audit logs, and when is your copy deleted?</li>
-      </ul>
-      <h3>For your counsel, not your vendor</h3>
-      <ul>
-        <li>Which privacy, securities and record-keeping rules apply to our firm and our investors, including investors outside the US?</li>
-        <li>Do any of them set a breach-notification deadline, a retention period or a data-location requirement?</li>
-        <li>What must our agreement with the vendor say about each?</li>
+      <ul className="cp-checklist">
+        <li><strong>Region:</strong> the country and hosting provider for each of the four, and whether you can choose it.</li>
+        <li><strong>Remote access:</strong> whether support staff in another country can open the data. For investors&apos; personal data under the GDPR this matters: the European Data Protection Board counts it as a transfer when data is <Src href={EDPB_TRANSFERS}>made available to another organisation in a country outside the EEA</Src>.</li>
+        <li><strong>Backups:</strong> how often they run, how long they are kept, and when a restore was last tested.</li>
+        <li><strong>Retention:</strong> a period for each document type. Tax forms, side letters and marketing decks rarely share one.</li>
+        <li><strong>Deletion:</strong> what happens to live copies, backups and logs when an investor exits or a document expires.</li>
+        <li><strong>Export:</strong> a full copy of documents, investor records and logs in a usable format, tested once before you need it.</li>
       </ul>
       <p>
-        We have left regulation as questions on purpose: we are engineers, not lawyers, and the rules depend on
-        how your firm is registered and where your investors are.
+        Which location and retention rules bind your firm depends on how it is registered and where your investors
+        are. That is a question for counsel.
       </p>
 
-      <h2>Acceptance tests before launch</h2>
-      <ul className="cp-checklist">
-        <li>ID-swap test on every record type and every file route, for every role.</li>
-        <li>Each role&apos;s raw API responses compared with the written access model.</li>
-        <li>Password-only login refused; reset and recovery paths keep the second factor.</li>
-        <li>Old session cookie rejected after logout, timeout and account disablement.</li>
-        <li>Copied download link fails in another browser after its lifetime.</li>
-        <li>Two investors&apos; copies of one file carry different watermarks, both found in the log.</li>
-        <li>One user cannot both change bank details and release a notice.</li>
-        <li>A scripted bulk download is throttled and raises an alert.</li>
-        <li>An audit extract for one document and one quarter is produced without an engineer.</li>
-        <li>A backup restore is performed and timed.</li>
+      <h2>How do you move years of LP reports into a new portal safely?</h2>
+      <p>
+        The risk in a migration is not losing a file. It is showing one investor another investor&apos;s K-1. Treat it
+        as a permissions project that happens to involve files:
+      </p>
+      <ol style={{ listStyle: 'decimal' }}>
+        <li><strong>Inventory.</strong> List every source: shared drives, email archives, the old portal, the fund administrator. Record document type, fund, period and investor for each file.</li>
+        <li><strong>Map investors to entities.</strong> Settle name variants, closed entities and transferred interests first. A file with no confident owner goes into a review queue, never to a best guess.</li>
+        <li><strong>Load without publishing.</strong> Import everything hidden from investors, and compare file counts and checksums with the source.</li>
+        <li><strong>Check permissions.</strong> Sign in as a sample of investors from every fund and role, and confirm each one sees all of their own files and nobody else&apos;s.</li>
+        <li><strong>Run in parallel.</strong> Keep the old system read-only for at least one reporting cycle, and send one quarter through the new portal while the old route still exists.</li>
+        <li><strong>Sign off, then retire.</strong> Someone in investor relations approves each fund in writing. Only then do you invite investors, revoke old shared links and archive the source.</li>
+      </ol>
+      <p>
+        For a sense of scale, our <Link href="/case-studies/proptech-investor-portal">investor portal case study</Link>{' '}
+        covers a launch that migrated three years of historical documents and onboarded more than 280 investors.
+      </p>
+
+      <h2>Where certifications fit</h2>
+      <p>
+        A SOC 2 report or an ISO/IEC 27001 certificate describes how a provider runs its controls. It does not show
+        that your fund&apos;s permissions are set up correctly, so you need the checks on this page either way. What
+        each one covers, and what to ask for, is in our{' '}
+        <Link href={PROVIDER_QUESTIONS}>provider security questions</Link>.
+      </p>
+
+      <h2>The standards this checklist uses</h2>
+      <ul>
+        <li>
+          <strong>OWASP ASVS 5.0.0.</strong> The Application Security Verification Standard is a list of testable
+          requirements; <Src href={ASVS_PROJECT}>the latest stable version is 5.0.0</Src>. It defines{' '}
+          <Src href={ASVS_ABOUT}>three security verification levels</Src> and says of Level 2 that{' '}
+          <Src href={ASVS_ABOUT}>most applications should be striving to achieve this level of security</Src>.
+          Requirement numbers on this page use the form OWASP recommends, with the version in front, because{' '}
+          <Src href={ASVS_PROJECT}>identifiers may change between versions of the standard</Src>.
+        </li>
+        <li>
+          <strong>OWASP Top 10:2025.</strong> The <Src href={TOP10}>current list</Src> puts Broken Access Control
+          first, and reports that <Src href={A01}>100% of the applications tested were found to have some form of broken access control</Src>.
+          For a portal whose whole job is showing each investor only their own records, that is the risk to
+          design around.
+        </li>
+        <li>
+          <strong>NIST SP 800-63B-4.</strong> NIST&apos;s authentication guideline;{' '}
+          <Src href={NIST_HOME}>the final version of Revision 4 was released in July 2025</Src>. It is written for
+          US government systems, and is used here as a public benchmark, not as a rule that binds a private fund.
+        </li>
       </ul>
+      <p>
+        These are design and verification references. Meeting a requirement in this checklist is not a
+        certification: OWASP itself{' '}
+        <Src href={ASVS_CERT}>does not certify any vendors, verifiers, or software</Src>, and advises caution about
+        third-party claims of ASVS certification.
+      </p>
+
+      <h2 id="copy-checklist">Copy the checklist: control, reason and test</h2>
+      <p>
+        One row per item in the list at the top. Run the tests on a staging copy before launch, and again after any
+        change to roles, storage or sign-in.
+      </p>
+      <div className="cp-table-wrap">
+        <table>
+          <thead><tr><th>Control</th><th>Why it matters</th><th>How to verify</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Multi-factor sign-in</strong></td><td>A stolen password alone should not open an account</td><td>Password-only login is refused; reset and recovery still ask for the second factor</td></tr>
+            <tr><td><strong>Access by entity, role and document</strong></td><td>One investor seeing another&apos;s records is the failure that matters most</td><td>Swap record and file IDs between two test investors, for every role and file route</td></tr>
+            <tr><td><strong>Server-side permission checks</strong></td><td>Hiding a button does not protect the data behind it</td><td>Compare each role&apos;s raw API responses with the written access model</td></tr>
+            <tr><td><strong>Encryption in transit and at rest</strong></td><td>Protects data on the network and on lost or copied storage</td><td>Plain HTTP is refused; ask for the storage and backup encryption settings</td></tr>
+            <tr><td><strong>Short-lived links, export limits</strong></td><td>Links get forwarded; one valid account can copy a whole library</td><td>A copied link fails later in another browser; a scripted bulk download is throttled and raises an alert</td></tr>
+            <tr><td><strong>Per-investor watermarks</strong></td><td>Makes a leaked copy traceable</td><td>Two investors&apos; copies of one file differ, and both appear in the log</td></tr>
+            <tr><td><strong>Audit trail</strong></td><td>Answers &ldquo;who saw this?&rdquo; months later</td><td>Pull one document&apos;s history for one quarter without an engineer</td></tr>
+            <tr><td><strong>Protected, exportable logs</strong></td><td>A log that can be edited proves little</td><td>Ask who can delete an entry; try it with an administrator account</td></tr>
+            <tr><td><strong>Session limits and offboarding</strong></td><td>Old devices and former staff keep access otherwise</td><td>An old session cookie is rejected after logout, timeout and account disablement</td></tr>
+            <tr><td><strong>Second approver</strong></td><td>One hijacked account should not be able to redirect a wire</td><td>One user cannot both change bank details and release a notice</td></tr>
+            <tr><td><strong>Location, backups, deletion</strong></td><td>You cannot answer an investor&apos;s question about data you cannot place</td><td>Restore a backup and time it; get the hosting regions in writing</td></tr>
+            <tr><td><strong>Penetration test</strong></td><td>Finds what your own team stopped seeing</td><td>Read the report&apos;s scope, date and retest results</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <GuideFaq slug={SLUG} items={[
-        { question: 'What is the biggest security risk in an investor portal?', answer: ['Broken access control: one investor seeing another’s records. It is first in the OWASP Top 10:2025, which reports that ', ['100% of the applications tested were found to have some form of broken access control', A01], '. Test it directly by logging in as one investor and requesting another investor’s document ID.'] },
-        { question: 'Should an investor portal require multi-factor authentication?', answer: ['Yes. OWASP ASVS 5.0.0 requires at Level 2 that ', ['multi-factor authentication, or a combination of single-factor mechanisms, must be used', V6], ', and NIST’s AAL2 requires ', ['two distinct authentication factors', NIST_B], '. Email does not count as one: NIST says ', ['email shall not be used for out-of-band authentication', NIST_B], '.'] },
-        { question: 'How long should an investor portal session last?', answer: ['Set it by risk and write it down. As a public benchmark, NIST SP 800-63B-4 gives for AAL2 ', ['an overall timeout of no more than 24 hours and an inactivity timeout of no more than 1 hour', NIST_B], '. ASVS 5.0.0 asks for both an inactivity timeout and an absolute session lifetime at Level 2.'] },
+        { question: 'What audit features are necessary for secure investor portals?', answer: ['At minimum: a record of every document view and download, permission changes, successful and failed sign-ins, and administrator actions, each with who, what, when and where. The log also needs a written retention period, an export your team can run, and protection so that it ', ['cannot be modified', V16], '.'] },
+        { question: 'How can access controls enforce investor-level security in fundraising portals?', answer: ['Tie permissions to the investing entity and the document, not to a shared folder, and check them on the server for every request. OWASP ASVS 5.0.0 asks that ', ['data-specific access is restricted to consumers with explicit permissions', V8], '. Add individual accounts for each prospect, expiring links and per-investor watermarks.'] },
+        { question: 'How can an investor portal help prove who accessed which documents during fundraising?', answer: ['By linking a named account, a document version and a watermark ID in one log entry for each view or download. Avoid shared logins and open links, since neither identifies a person. The log shows that an account opened a file; it cannot show that someone read it.'] },
+        { question: 'What security protocols are standard for investor-facing fund technology?', answer: ['TLS for every connection, where ASVS 5.0.0 names ', ['TLS 1.2 and TLS 1.3', V12], ' as current versions, encryption for stored files and backups, multi-factor authentication, and single sign-on for staff, usually over SAML or OpenID Connect. Those are the base layer. Permissions and logging decide whether one investor can see another’s data.'] },
+        { question: 'What is the safest way to migrate years of LP reports into a new portal?', answer: ['Load the files hidden, map every file to an investing entity, and test as real investor roles before anyone is invited. Keep the old system read-only for at least one reporting cycle, and have investor relations sign off fund by fund. Files with no confident owner go to manual review.'] },
         { question: 'Does watermarking stop documents from leaking?', answer: ['No. A watermark does not prevent copying; it deters it and lets you trace a leaked copy to an account and an access event. It works only if the watermark ID is also in the audit log, and it is no substitute for the permission check that decides who can open the file.'] },
-        { question: 'What should an investor portal audit trail record?', answer: ['Who acted and for which entity, what they did to which document version, when, and from where. ASVS 5.0.0 requires that ', ['each log entry includes metadata such as when, where, who, what', V16], ' and that ', ['logs are protected from unauthorized access and cannot be modified', V16], '. Log refusals as well as successful access.'] },
       ]} />
 
       <p className="cp-note">
-        Requirement numbers and quotations are from OWASP ASVS 5.0.0, the OWASP Top 10:2025 and NIST SP 800-63B-4,
-        read on October 10, 2026. This is a design checklist, not legal advice and not a certification; nothing in
-        it states that any product, including work described in our case study, has been audited or certified
-        against these standards. The SEC&apos;s website did not serve its pages to us on that date, so no
-        regulatory requirement is stated here.
+        Last reviewed December 30, 2026, against the linked sources. Requirement numbers and quotations are from
+        OWASP ASVS 5.0.0, the OWASP Top 10:2025 and NIST SP 800-63B-4. This is a design checklist, not legal advice
+        and not a certification.
       </p>
       <p>
         Planning an investor portal? See our{' '}
